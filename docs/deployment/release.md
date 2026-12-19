@@ -99,7 +99,7 @@ Smoke threshold 是部署預設，不等於已依 production baseline 校準。W
 
 ### 應用映像的 Debian Bookworm
 
-目前 Node.js 24.22.1／Bookworm 的 web、crawler、migrate 各有 242 筆套件／公告對應，Node.js 套件層無命中；三個映像共用基底，不應將數量相加當成不同漏洞。高／嚴重項目目前沒有掃描器列出的 Bookworm 修補版本，已核對的條件如下。
+目前基底為 Node.js 24.24.0／Bookworm（2026-12-19 起；先前的 24.22.1 映像各有 242 筆套件／公告對應，Node.js 套件層無命中）。2026-12-19 以 Trivy 0.70.0 掃描 web、crawler、migrate，可修補的高／嚴重項目為 0；不分嚴重度的總筆數尚未重新統計。三個映像共用基底，不應將數量相加當成不同漏洞。高／嚴重項目目前沒有掃描器列出的 Bookworm 修補版本，已核對的條件如下。
 
 | 公告 | 判讀與後續條件 |
 | --- | --- |
