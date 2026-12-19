@@ -466,7 +466,12 @@ test.describe("public API smoke", () => {
 
       expect(response.status()).toBe(404);
       expect(response.headers()["cache-control"]).toContain("s-maxage=3600");
-      expect(response.headers()["content-length"]).toBe("0");
+      // Next 16.4.5 strips route-handler Content-Length and sends empty bodies chunked.
+      expect((await response.body()).byteLength).toBe(0);
+      const contentLength = response.headers()["content-length"];
+      if (contentLength !== undefined) {
+        expect(contentLength).toBe("0");
+      }
       expect(response.headers()["content-type"]).toContain("image/png");
       expect(response.headers()["x-ratelimit-limit"]).toBeTruthy();
       expect(response.headers()["x-ratelimit-client-source"]).toBeTruthy();
@@ -541,7 +546,12 @@ test.describe("public API smoke", () => {
     );
     expect(missingShareImage.status()).toBe(404);
     expect(missingShareImage.headers()["cache-control"]).toContain("s-maxage=60");
-    expect(missingShareImage.headers()["content-length"]).toBe("0");
+    // Next 16.4.5 strips route-handler Content-Length and sends empty bodies chunked.
+    expect((await missingShareImage.body()).byteLength).toBe(0);
+    const missingContentLength = missingShareImage.headers()["content-length"];
+    if (missingContentLength !== undefined) {
+      expect(missingContentLength).toBe("0");
+    }
     expect(missingShareImage.headers()["x-share-image-outcome"]).toBe("missing");
   });
 });
