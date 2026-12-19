@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+  # Weekly security-only run: dependency audit (Quality) and image scans.
+  # Database and browser jobs are skipped for these events.
+  schedule:
+    - cron: '23 1 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -63,6 +68,7 @@ jobs:
 
   db-integration:
     name: PostgreSQL integration
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -119,6 +125,7 @@ jobs:
 
   e2e-smoke:
     name: Playwright browser gates
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
