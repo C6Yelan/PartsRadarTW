@@ -42,11 +42,12 @@ describe("public release trust-boundary documentation", () => {
   });
 
   it("keeps public policy responsibilities separated from operations", async () => {
-    const [operations, security, discord, readme] = await Promise.all([
+    const [operations, security, discord, readme, readmeZhTw] = await Promise.all([
       readFile(join(WORKSPACE_ROOT, "docs/operations/README.md"), "utf8"),
       readFile(join(WORKSPACE_ROOT, "SECURITY.md"), "utf8"),
       readFile(join(WORKSPACE_ROOT, "docs/discord.md"), "utf8"),
       readFile(join(WORKSPACE_ROOT, "README.md"), "utf8"),
+      readFile(join(WORKSPACE_ROOT, "README.zh-TW.md"), "utf8"),
     ]);
 
     for (const externalGate of [
@@ -70,6 +71,7 @@ describe("public release trust-boundary documentation", () => {
     }
     expect(discord).toContain("[隱私權政策](https://partsradar.net/privacy)");
     expect(discord).not.toContain("[Security Policy]");
-    expect(readme).toContain("| 安全漏洞回報 | [SECURITY.md](SECURITY.md) |");
+    expect(readme).toMatch(/\|\s*Security reports\s*\|\s*\[SECURITY\.md\]\(SECURITY\.md\)\s*\|/);
+    expect(readmeZhTw).toMatch(/\|\s*安全漏洞回報\s*\|\s*\[SECURITY\.md\]\(SECURITY\.md\)\s*\|/);
   });
 });
